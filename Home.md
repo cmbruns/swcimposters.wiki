@@ -24,8 +24,8 @@ Cones
   input: pos1, pos2, rad1, rad2
   output: depth, normal
 
-Separate GLSL functions for:
-  1. convert locations to bounding geometry - host CPU or geometry shader
+The process of rendering imposterized spheres and cones requires five steps:
+  1. **Construct imposter geometry**. For each sphere or cone or whatever, a simplified mesh is needed, on which to paint the imposter image. The most convenient and simple approach is to construct a bounding box around the item being imposterized. In general, the primary requirement is that the imposter geometry fully occludes the region occupied by the imposterized item, from the viewpoint of the camera. Performance considerations include: the complexity of constructing the imposter geometry, the complexity of the resulting geometry itself, and the amount of overdraw caused by portions of the imposter geometry which extend beyond the true boundaries of the imposterized object. The imposter geometry can be created either in the host CPU program, in older versions of OpenGL, or in a geometry shader, in OpenGL versions 4 and higher.
     INPUT: location, radius, (camera location...)
     OUTPUT: imposter mesh
   2. attach linear coefficients to bounding vertices - vertex shader or geometry shader
