@@ -1,3 +1,7 @@
+I'd like to create shaders that work with versions 120, 140, 150, and 450, to support a variety of cases of ease of use, compatibility, and performance.
+
+TODO - investigate needs for WebGL and GLES
+
 | GLSL Version | OpenGL Version | Immediate Mode? | Vertex Buffer Objects? | Geometry Shader? |
 |--------------|----------------|-----------------|------------------------|------------------|
 | 1.10 | 2.0 | YES | NO | NO |
